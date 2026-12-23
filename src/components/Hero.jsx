@@ -1,60 +1,149 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { Download, ArrowRight, MapPin } from 'lucide-react';
 import portraitImage from '../assets/dheeraj-new-photo.jpg';
-import { Download, ArrowRight } from 'lucide-react';
+import SystemMapCanvas from './SystemMapCanvas';
+import MagneticButton from './MagneticButton';
+import { usePrefersReducedMotion } from '../hooks/usePointerFine';
+
+const NAME_WORDS = ['Dheeraj', 'Singh'];
+const NAME = NAME_WORDS.join(' ');
 
 const Hero = () => {
+  const reduced = usePrefersReducedMotion();
+
   return (
-    <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
-      {/* Decorative Web Pattern */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-web-pattern opacity-10 pointer-events-none rounded-full blur-3xl"></div>
-      
-      {/* Left Content */}
-      <div className="flex-1 z-10 w-full">
-        <p className="text-sm font-semibold tracking-widest text-spidy-red mb-4">YOUR FRIENDLY NEIGHBORHOOD DEVELOPER</p>
-        
-        <h1 className="text-5xl md:text-7xl lg:text-[100px] font-bold font-sans tracking-tighter leading-none mb-4 text-shadow-spidy">
-          DHEERAJ<br/>SINGH.
-        </h1>
-        
-        <h2 className="text-xl md:text-3xl font-serif italic text-spidy-blue mb-6">"Frontend Developer"</h2>
-        
-        <p className="text-gray-600 max-w-lg mb-10 text-lg leading-relaxed">
-          Computer Science Engineering graduate passionate about building interactive, responsive and user-friendly web experiences with React.js and modern web technologies.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row gap-4">
-          <a href="#projects" className="bg-spidy-red hover:bg-red-700 text-white px-8 py-4 rounded-md font-bold tracking-wider text-sm flex items-center justify-center gap-2 transition-all">
-            EXPLORE PROJECTS <ArrowRight size={18} />
-          </a>
-          <a 
-            href="/Dheeraj-Singh-Resume.pdf" 
-            download="Dheeraj_Singh_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-primary-black hover:bg-gray-800 text-white px-8 py-4 rounded-md font-bold tracking-wider text-sm flex items-center justify-center gap-2 transition-all"
+    <section
+      id="top"
+      className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-10 min-h-[92vh] flex items-center"
+    >
+      {/* Subtle Architectural Grid */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-subtle-grid opacity-45 pointer-events-none"
+      />
+
+      {/* Interactive System Map Canvas */}
+      <SystemMapCanvas />
+
+      {/* Readability Scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 62% at 32% 52%, var(--canvas-scrim) 0%, transparent 78%)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-16">
+        {/* Left Content */}
+        <div className="flex-1 w-full text-center md:text-left">
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-widest text-muted bg-surface/80 backdrop-blur-sm border border-line px-3.5 py-1.5 rounded-full mb-6"
           >
-            DOWNLOAD RESUME <Download size={18} />
-          </a>
+            <MapPin size={13} className="text-accent" />
+            Bhopal, Madhya Pradesh, India
+          </motion.p>
+
+          {/* Letter-by-letter Name Reveal */}
+          <h1
+            aria-label={NAME}
+            className="font-display font-bold tracking-tight leading-[1.02] text-ink mb-5 text-[clamp(3rem,7.5vw,5.75rem)]"
+          >
+            {NAME_WORDS.map((word, wordIdx) => {
+              const offset = NAME_WORDS.slice(0, wordIdx).join('').length;
+              return (
+                <span key={word} className="block">
+                  <span className="inline-block whitespace-nowrap">
+                    {word.split('').map((char, charIdx) => (
+                      <motion.span
+                        key={`${word}-${charIdx}`}
+                        aria-hidden="true"
+                        initial={reduced ? false : { opacity: 0, y: 26 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: reduced ? 0 : 0.08 + (offset + charIdx) * 0.04,
+                          duration: 0.45,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="inline-block"
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+                  </span>
+                </span>
+              );
+            })}
+          </h1>
+
+          <motion.h2
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: reduced ? 0 : 0.55, duration: 0.5 }}
+            className="text-lg sm:text-xl md:text-2xl font-mono font-semibold text-accent mb-6"
+          >
+            Software Developer | Java &amp; Web Development
+          </motion.h2>
+
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: reduced ? 0 : 0.68, duration: 0.5 }}
+            className="text-muted max-w-xl mx-auto md:mx-0 mb-9 text-base md:text-lg leading-relaxed"
+          >
+            Computer Science graduate with practical experience in software development and web application projects, including QR-based payment integration, payment receipt generation, email notifications, and responsive user interfaces.
+          </motion.p>
+
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: reduced ? 0 : 0.8, duration: 0.5 }}
+            className="flex flex-col sm:flex-row justify-center md:justify-start gap-4"
+          >
+            <MagneticButton strength={0.22}>
+              <a
+                href="#projects"
+                className="w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-ink px-7 py-3.5 rounded-full font-semibold tracking-wide text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-accent/15"
+              >
+                View Projects <ArrowRight size={17} />
+              </a>
+            </MagneticButton>
+            <MagneticButton strength={0.22}>
+              <a
+                href="/Dheeraj-Singh-Resume.pdf"
+                download="Dheeraj_Singh_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-surface/90 backdrop-blur-sm border border-line-strong hover:border-accent text-ink px-7 py-3.5 rounded-full font-semibold tracking-wide text-sm flex items-center justify-center gap-2 transition-colors"
+              >
+                Download Resume <Download size={17} />
+              </a>
+            </MagneticButton>
+          </motion.div>
         </div>
-      </div>
-      
-      {/* Right Content - Profile Image Area */}
-      <div className="flex-1 w-full max-w-md md:max-w-none relative z-10 flex justify-center md:justify-end">
-        <div className="relative w-72 h-72 md:w-[450px] md:h-[450px] rounded-full border-4 border-spidy-red p-2 shadow-[0_0_40px_rgba(215,25,32,0.3)]">
-          <div className="w-full h-full rounded-full overflow-hidden border border-gray-200 bg-gray-100 relative">
-            <img 
-              src={portraitImage} 
-              alt="Dheeraj Singh" 
-              className="w-full h-full object-cover object-[50%_25%]"
-            />
-            {/* Overlay web pattern */}
-            <div className="absolute inset-0 bg-web-pattern opacity-20 pointer-events-none mix-blend-overlay"></div>
+
+        {/* Right Content - Profile Image */}
+        <motion.div
+          initial={reduced ? false : { opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: reduced ? 0 : 0.35, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex-shrink-0 flex justify-center"
+        >
+          <div className="relative p-2 rounded-full border-2 border-accent/60 bg-surface/70 backdrop-blur-sm shadow-2xl">
+            <div className="w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 rounded-full overflow-hidden border border-line bg-surface-2">
+              <img
+                src={portraitImage}
+                alt="Dheeraj Singh"
+                className="w-full h-full object-cover object-[50%_25%]"
+              />
+            </div>
           </div>
-          
-          {/* Animated decorative ring */}
-          <div className="absolute -inset-6 border-2 border-dashed border-gray-300 rounded-full animate-[spin_20s_linear_infinite]"></div>
-          <div className="absolute -inset-10 border border-gray-200 rounded-full animate-[ping_3s_linear_infinite] opacity-20"></div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

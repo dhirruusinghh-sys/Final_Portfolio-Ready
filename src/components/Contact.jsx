@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, Send } from 'lucide-react';
 import { Linkedin, Github } from './Icons';
-import spidyCharacter from '../assets/spidy-character.png';
+import MagneticButton from './MagneticButton';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '', botcheck: false });
@@ -67,121 +67,121 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 md:px-12 max-w-7xl mx-auto relative">
-      <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none hidden md:block">
-        <img src={spidyCharacter} alt="Spidy" className="w-96 h-auto mix-blend-multiply" />
-      </div>
+    <section id="contact" className="py-24 md:py-32 px-6 md:px-10 border-t border-line">
+      <div className="max-w-7xl mx-auto relative">
+        <div className="mb-14">
+          <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">06 / Get In Touch</p>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-ink">Contact</h2>
+        </div>
 
-      <div className="mb-16">
-        <p className="text-sm font-semibold tracking-widest text-spidy-red mb-2">GET IN TOUCH</p>
-        <h2 className="text-5xl md:text-7xl font-bold tracking-tighter">CONTACT.</h2>
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 relative z-10">
+          
+          {/* Contact Info */}
+          <div className="space-y-9">
+            <p className="text-lg md:text-xl text-muted leading-relaxed max-w-md">
+              Interested in working together or have a question? Feel free to reach out. I&apos;m currently open to new opportunities.
+            </p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-        
-        {/* Contact Info */}
-        <div className="space-y-10">
-          <p className="text-xl text-gray-600 leading-relaxed max-w-md">
-            Interested in working together or have a question? Feel free to reach out. I'm currently open to new opportunities.
-          </p>
+            <div className="space-y-4">
+              <a href="mailto:dheerajsingh7498@gmail.com" className="flex items-center gap-4 text-base md:text-lg font-medium text-ink hover:text-accent transition-colors group">
+                <span className="w-11 h-11 bg-surface border border-line flex items-center justify-center rounded-full group-hover:bg-accent-soft group-hover:border-accent/40 group-hover:text-accent transition-colors">
+                  <Mail size={19} />
+                </span>
+                dheerajsingh7498@gmail.com
+              </a>
+              
+              <a href="tel:+917498537129" className="flex items-center gap-4 text-base md:text-lg font-medium text-ink hover:text-accent transition-colors group">
+                <span className="w-11 h-11 bg-surface border border-line flex items-center justify-center rounded-full group-hover:bg-accent-soft group-hover:border-accent/40 group-hover:text-accent transition-colors">
+                  <Phone size={19} />
+                </span>
+                +91-74985-37129
+              </a>
 
-          <div className="space-y-6">
-            <a href="mailto:dheerajsingh7498@gmail.com" className="flex items-center gap-4 text-lg font-medium hover:text-spidy-red transition-colors group">
-              <span className="w-12 h-12 bg-gray-100 flex items-center justify-center rounded-full group-hover:bg-red-50 group-hover:text-spidy-red transition-colors">
-                <Mail size={20} />
-              </span>
-              dheerajsingh7498@gmail.com
-            </a>
-            
-            <a href="tel:+917498537129" className="flex items-center gap-4 text-lg font-medium hover:text-spidy-red transition-colors group">
-              <span className="w-12 h-12 bg-gray-100 flex items-center justify-center rounded-full group-hover:bg-red-50 group-hover:text-spidy-red transition-colors">
-                <Phone size={20} />
-              </span>
-              +91-74985-37129
-            </a>
+              <a href="https://linkedin.com/in/singh-dheeraj-318573289" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-base md:text-lg font-medium text-ink hover:text-accent transition-colors group">
+                <span className="w-11 h-11 bg-surface border border-line flex items-center justify-center rounded-full group-hover:bg-accent-soft group-hover:border-accent/40 group-hover:text-accent transition-colors">
+                  <Linkedin size={19} />
+                </span>
+                LinkedIn Profile
+              </a>
 
-            <a href="https://linkedin.com/in/singh-dheeraj-318573289" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-lg font-medium hover:text-spidy-red transition-colors group">
-              <span className="w-12 h-12 bg-gray-100 flex items-center justify-center rounded-full group-hover:bg-red-50 group-hover:text-spidy-red transition-colors">
-                <Linkedin size={20} />
-              </span>
-              LinkedIn Profile
-            </a>
-
-            <a href="https://github.com/dhirruusinghh-sys" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-lg font-medium hover:text-spidy-red transition-colors group">
-              <span className="w-12 h-12 bg-gray-100 flex items-center justify-center rounded-full group-hover:bg-red-50 group-hover:text-spidy-red transition-colors">
-                <Github size={20} />
-              </span>
-              GitHub Profile
-            </a>
+              <a href="https://github.com/dhirruusinghh-sys" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-base md:text-lg font-medium text-ink hover:text-accent transition-colors group">
+                <span className="w-11 h-11 bg-surface border border-line flex items-center justify-center rounded-full group-hover:bg-accent-soft group-hover:border-accent/40 group-hover:text-accent transition-colors">
+                  <Github size={19} />
+                </span>
+                GitHub Profile
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Contact Form */}
-        <div className="bg-white p-8 md:p-10 rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <input
-              type="checkbox"
-              name="botcheck"
-              checked={formData.botcheck}
-              onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked })}
-              className="hidden"
-              style={{ display: 'none' }}
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-            />
-            <div>
-              <label htmlFor="name" className="block text-xs font-bold tracking-widest text-gray-500 uppercase mb-2">Your Name</label>
-              <input 
-                type="text" 
-                id="name"
-                value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full border-b-2 border-gray-200 py-3 focus:outline-none focus:border-spidy-red transition-colors bg-transparent"
-                placeholder="Peter Parker"
+          {/* Contact Form */}
+          <div className="card-surface p-8 md:p-10 rounded-2xl">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={formData.botcheck}
+                onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked })}
+                className="hidden"
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
               />
-            </div>
-            
-            <div>
-              <label htmlFor="email" className="block text-xs font-bold tracking-widest text-gray-500 uppercase mb-2">Your Email</label>
-              <input 
-                type="email" 
-                id="email"
-                value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className="w-full border-b-2 border-gray-200 py-3 focus:outline-none focus:border-spidy-red transition-colors bg-transparent"
-                placeholder="peter@dailybugle.com"
-              />
-            </div>
+              <div>
+                <label htmlFor="name" className="block text-[11px] font-mono font-semibold tracking-widest text-muted uppercase mb-2">Your Name</label>
+                <input 
+                  type="text" 
+                  id="name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  className="w-full border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent"
+                  placeholder="Your name"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="email" className="block text-[11px] font-mono font-semibold tracking-widest text-muted uppercase mb-2">Your Email</label>
+                <input 
+                  type="email" 
+                  id="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="w-full border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent"
+                  placeholder="you@example.com"
+                />
+              </div>
 
-            <div>
-              <label htmlFor="message" className="block text-xs font-bold tracking-widest text-gray-500 uppercase mb-2">Message</label>
-              <textarea 
-                id="message"
-                rows="4"
-                value={formData.message}
-                onChange={(e) => setFormData({...formData, message: e.target.value})}
-                className="w-full border-b-2 border-gray-200 py-3 focus:outline-none focus:border-spidy-red transition-colors bg-transparent resize-none"
-                placeholder="Hello Dheeraj..."
-              ></textarea>
-            </div>
+              <div>
+                <label htmlFor="message" className="block text-[11px] font-mono font-semibold tracking-widest text-muted uppercase mb-2">Message</label>
+                <textarea 
+                  id="message"
+                  rows="4"
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  className="w-full border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent resize-none"
+                  placeholder="Hello Dheeraj..."
+                ></textarea>
+              </div>
 
-            {status.message && (
-              <p className={`text-sm font-semibold ${status.type === 'success' ? 'text-green-600' : 'text-spidy-red'}`}>
-                {status.message}
-              </p>
-            )}
+              {status.message && (
+                <p className={`text-sm font-semibold ${status.type === 'success' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                  {status.message}
+                </p>
+              )}
 
-            <button 
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary-black hover:bg-spidy-red disabled:opacity-60 disabled:cursor-not-allowed text-white py-4 rounded-md font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors"
-            >
-              {isSubmitting ? 'Sending...' : <>Send Message <Send size={18} /></>}
-            </button>
-          </form>
+              <MagneticButton className="w-full" strength={0.14}>
+                <button 
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-accent hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed text-accent-ink py-4 rounded-full font-mono text-xs font-semibold tracking-widest uppercase flex items-center justify-center gap-2 transition-colors"
+                >
+                  {isSubmitting ? 'Sending...' : <>Send Message <Send size={16} /></>}
+                </button>
+              </MagneticButton>
+            </form>
+          </div>
+
         </div>
-
       </div>
     </section>
   );

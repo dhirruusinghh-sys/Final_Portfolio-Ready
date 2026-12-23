@@ -1,76 +1,115 @@
-import React from 'react';
-import { skills } from '../data/skills';
-import spidyCharacter from '../assets/spidy-character.png';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { skillGroups } from '../data/skills';
+import { usePrefersReducedMotion } from '../hooks/usePointerFine';
 
-const SkillRow = ({ name, category, level }) => (
-  <div className="flex items-center justify-between py-4 border-b border-gray-200 group hover:bg-white transition-colors px-4 -mx-4 rounded-md">
-    <div className="flex items-center gap-4">
-      <div className="w-2 h-2 rounded-full bg-spidy-red group-hover:scale-150 transition-transform"></div>
-      <div>
-        <h4 className="font-bold text-lg">{name}</h4>
-        <span className="text-xs font-semibold tracking-widest text-gray-500 uppercase">{category}</span>
-      </div>
-    </div>
-    <span className="text-xs font-bold tracking-widest px-3 py-1 bg-gray-100 rounded-full text-primary-black">
-      {level}
-    </span>
-  </div>
-);
+const ALL_TAB = 'All';
 
 const Skills = () => {
+  const [activeCategory, setActiveCategory] = useState(ALL_TAB);
+  const reduced = usePrefersReducedMotion();
+
+  const tabs = [ALL_TAB, ...skillGroups.map((g) => g.category)];
+  const visibleGroups =
+    activeCategory === ALL_TAB
+      ? skillGroups
+      : skillGroups.filter((g) => g.category === activeCategory);
+
   return (
-    <section id="skills" className="py-24 px-6 md:px-12 max-w-7xl mx-auto relative bg-gray-50/50">
-      
-      <div className="mb-16">
-        <p className="text-sm font-semibold tracking-widest text-spidy-red mb-2">SKILLS & EXPERTISE</p>
-        <h2 className="text-5xl md:text-7xl font-bold tracking-tighter">TECHNICAL SKILLS.</h2>
-      </div>
+    <section id="skills" className="py-24 md:py-32 px-6 md:px-10 border-t border-line bg-surface-2/45">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: '-80px' }}
+          className="mb-10"
+        >
+          <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">
+            03 / Capabilities
+          </p>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-ink">
+            Technical Skills
+          </h2>
+        </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
-        {/* Column 1 */}
-        <div>
-          <h3 className="text-2xl font-serif italic mb-6 border-b-2 border-black pb-2">Frontend</h3>
-          <div className="flex flex-col">
-            {skills.frontend.map(skill => (
-              <SkillRow key={skill.name} name={skill.name} category="Frontend" level={skill.level} />
-            ))}
-          </div>
-
-          <h3 className="text-2xl font-serif italic mb-6 mt-12 border-b-2 border-black pb-2">Backend & Database</h3>
-          <div className="flex flex-col">
-            {skills.backend.map(skill => (
-              <SkillRow key={skill.name} name={skill.name} category="Backend" level={skill.level} />
-            ))}
-            {skills.database.map(skill => (
-              <SkillRow key={skill.name} name={skill.name} category="Database" level={skill.level} />
-            ))}
-          </div>
+        {/* Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter skills by category"
+          className="flex flex-wrap gap-2 mb-10"
+        >
+          {tabs.map((tab) => {
+            const isActive = activeCategory === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(tab)}
+                className={`relative px-4 py-2 rounded-full text-xs font-mono font-semibold tracking-wide transition-colors border ${
+                  isActive
+                    ? 'text-accent-ink border-transparent'
+                    : 'text-muted border-line bg-surface hover:border-accent/50 hover:text-ink'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="skill-filter-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-accent"
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Column 2 */}
-        <div>
-          <h3 className="text-2xl font-serif italic mb-6 border-b-2 border-black pb-2">Programming & Core</h3>
-          <div className="flex flex-col">
-            {skills.programming.map(skill => (
-              <SkillRow key={skill.name} name={skill.name} category="Language" level={skill.level} />
+        {/* Rearranging Cards */}
+        <motion.div
+          layout
+          className={`grid gap-6 ${
+            visibleGroups.length === 1
+              ? 'grid-cols-1 max-w-2xl'
+              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleGroups.map((group) => (
+              <motion.div
+                key={group.category}
+                layout
+                initial={reduced ? false : { opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={reduced ? undefined : { opacity: 0, scale: 0.94 }}
+                transition={{
+                  layout: { type: 'spring', stiffness: 300, damping: 28 },
+                  duration: 0.25,
+                }}
+                className="card-surface rounded-2xl p-6 md:p-7 hover:border-accent/45 transition-colors"
+              >
+                <h3 className="text-lg font-display font-bold text-ink mb-4 pb-3 border-b border-line flex items-center justify-between gap-2">
+                  <span>{group.category}</span>
+                  <span className="text-[11px] font-mono text-muted">
+                    {String(group.items.length).padStart(2, '0')}
+                  </span>
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1.5 bg-surface-2 border border-line text-ink text-xs sm:text-sm font-medium rounded-lg"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
             ))}
-            {skills.core.map(skill => (
-              <SkillRow key={skill.name} name={skill.name} category="Core" level={skill.level} />
-            ))}
-          </div>
-
-          <h3 className="text-2xl font-serif italic mb-6 mt-12 border-b-2 border-black pb-2">Tools & IDEs</h3>
-          <div className="flex flex-col">
-            {skills.tools.map(skill => (
-              <SkillRow key={skill.name} name={skill.name} category="Tool" level={skill.level} />
-            ))}
-          </div>
-        </div>
-      </div>
-      
-      {/* Decorative Hanging Spidy Element */}
-      <div className="absolute right-0 bottom-0 translate-y-1/4 translate-x-1/4 opacity-20 pointer-events-none hidden lg:block">
-        <img src={spidyCharacter} alt="Spider-Man Decoration" className="w-64 h-auto transform rotate-180 mix-blend-multiply" />
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
