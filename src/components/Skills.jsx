@@ -1,5 +1,6 @@
 import React from 'react';
 import { skills } from '../data/skills';
+import spidyCharacter from '../assets/spidy-character.png';
 
 const SkillRow = ({ name, category, level }) => (
   <div className="flex items-center justify-between py-4 border-b border-gray-200 group hover:bg-white transition-colors px-4 -mx-4 rounded-md">
@@ -69,7 +70,7 @@ const Skills = () => {
       
       {/* Decorative Hanging Spidy Element */}
       <div className="absolute right-0 bottom-0 translate-y-1/4 translate-x-1/4 opacity-20 pointer-events-none hidden lg:block">
-        <img src="/src/assets/spidy-character.png" alt="Spider-Man Decoration" className="w-64 h-auto transform rotate-180 mix-blend-multiply" />
+        <img src={spidyCharacter} alt="Spider-Man Decoration" className="w-64 h-auto transform rotate-180 mix-blend-multiply" />
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { projects } from '../data/projects';
 import ProjectCard from './ProjectCard';
+import spidyCharacter from '../assets/spidy-character.png';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -35,7 +36,7 @@ const Projects = () => {
         viewport={{ once: true, margin: "-100px" }}
         className="absolute left-0 top-32 -translate-x-1/2 pointer-events-none hidden xl:block z-0"
       >
-        <img src="/src/assets/spidy-character.png" alt="Spider-Man" className="w-80 h-auto object-contain" />
+        <img src={spidyCharacter} alt="Spider-Man" className="w-80 h-auto object-contain" />
       </motion.div>
 
       <motion.div 

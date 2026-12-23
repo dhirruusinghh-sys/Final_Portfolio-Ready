@@ -17,14 +17,6 @@ const Intro = () => {
         <h1 className="text-4xl md:text-6xl font-bold font-sans tracking-tighter uppercase flex items-center gap-4">
           WEBCRAFT <Spider className="w-8 h-8 md:w-12 md:h-12 text-spidy-red" />
         </h1>
-        <motion.p 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="mt-4 text-xl md:text-2xl font-serif italic text-gray-400"
-        >
-          Hover to Reveal <span className="not-italic">👀</span>
-        </motion.p>
       </motion.div>
     </div>
   );

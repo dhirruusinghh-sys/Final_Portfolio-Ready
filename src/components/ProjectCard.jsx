@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Github } from './Icons';
+import spidyCharacter from '../assets/spidy-character.png';
+
+const isRealLink = (url) => Boolean(url && url !== '#');
 
 const ProjectCard = ({ project }) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const hasDemo = isRealLink(project.demo);
+  const hasGithub = isRealLink(project.github);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -30,22 +36,42 @@ const ProjectCard = ({ project }) => {
       className="group relative bg-white border border-gray-200 p-8 rounded-xl transition-all duration-300 hover:border-spidy-red hover:shadow-2xl hover:shadow-spidy-red/10 flex flex-col h-full overflow-hidden"
     >
       {/* Decorative spider element that appears on hover */}
-      <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-10 transition-opacity duration-300">
-        <img src="/src/assets/spidy-character.png" alt="Spider" className="w-16 h-16 object-contain" />
+      <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none">
+        <img src={spidyCharacter} alt="Spider" className="w-16 h-16 object-contain" />
       </div>
 
-      <div className="flex justify-between items-start mb-6">
+      <div className="flex justify-between items-start mb-6 relative z-10">
         <span className="text-4xl font-sans font-bold text-gray-200 group-hover:text-spidy-red transition-colors">
           {project.id}
         </span>
-        <a 
-          href={project.demo !== '#' ? project.demo : project.github} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center group-hover:bg-spidy-red group-hover:text-white group-hover:border-spidy-red transition-all duration-300 transform group-hover:-translate-y-1 group-hover:translate-x-1"
-        >
-          <ArrowUpRight size={20} />
-        </a>
+        {(hasDemo || hasGithub) && (
+          <div className="flex items-center gap-2">
+            {hasGithub && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code`}
+                title="View Code"
+                className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-primary-black hover:text-white hover:border-primary-black transition-all duration-300 transform hover:-translate-y-1 hover:translate-x-1"
+              >
+                <Github size={20} />
+              </a>
+            )}
+            {hasDemo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live site`}
+                title="Live Site"
+                className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center group-hover:bg-spidy-red group-hover:text-white group-hover:border-spidy-red transition-all duration-300 transform group-hover:-translate-y-1 group-hover:translate-x-1"
+              >
+                <ArrowUpRight size={20} />
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       <h3 className="text-2xl font-bold tracking-tight mb-4 group-hover:text-spidy-red transition-colors">

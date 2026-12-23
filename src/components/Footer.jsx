@@ -17,7 +17,7 @@ const Footer = () => {
           <a href="https://github.com/dhirruusinghh-sys" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm font-semibold tracking-widest uppercase">
             GitHub
           </a>
-          <a href="https://linkedin.com/in/singh-dheeraj" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm font-semibold tracking-widest uppercase">
+          <a href="https://linkedin.com/in/singh-dheeraj-318573289" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm font-semibold tracking-widest uppercase">
             LinkedIn
           </a>
           <a href="mailto:dheerajsingh7498@gmail.com" className="text-gray-400 hover:text-white transition-colors text-sm font-semibold tracking-widest uppercase">

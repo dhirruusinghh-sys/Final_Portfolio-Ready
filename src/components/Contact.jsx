@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, Send } from 'lucide-react';
 import { Linkedin, Github } from './Icons';
+import spidyCharacter from '../assets/spidy-character.png';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -20,7 +21,7 @@ const Contact = () => {
   return (
     <section id="contact" className="py-24 px-6 md:px-12 max-w-7xl mx-auto relative">
       <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none hidden md:block">
-        <img src="/src/assets/spidy-character.png" alt="Spidy" className="w-96 h-auto mix-blend-multiply" />
+        <img src={spidyCharacter} alt="Spidy" className="w-96 h-auto mix-blend-multiply" />
       </div>
 
       <div className="mb-16">
@@ -51,7 +52,7 @@ const Contact = () => {
               +91-74985-37129
             </a>
 
-            <a href="https://linkedin.com/in/singh-dheeraj" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-lg font-medium hover:text-spidy-red transition-colors group">
+            <a href="https://linkedin.com/in/singh-dheeraj-318573289" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-lg font-medium hover:text-spidy-red transition-colors group">
               <span className="w-12 h-12 bg-gray-100 flex items-center justify-center rounded-full group-hover:bg-red-50 group-hover:text-spidy-red transition-colors">
                 <Linkedin size={20} />
               </span>

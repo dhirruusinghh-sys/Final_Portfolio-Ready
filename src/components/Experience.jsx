@@ -54,6 +54,28 @@ const Experience = () => {
               whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
               className="bg-gray-900 border border-gray-800 p-8 rounded-xl hover:border-spidy-red/50 transition-colors cursor-pointer"
             >
+              <span className="text-sm font-semibold tracking-widest text-gray-500 mb-2 block">MACKY'S TECH PVT. LTD., BHOPAL | 04 APRIL 2026 – 07 JUNE 2026</span>
+              <h4 className="text-2xl font-bold text-white mb-4">Software Developer Intern</h4>
+              <ul className="text-gray-400 mb-6 space-y-2 list-disc list-inside text-sm leading-relaxed">
+                <li>Worked on the company's internal and office development projects, contributing to practical software development tasks.</li>
+                <li>Implemented QR code-based payment integration into a web application.</li>
+                <li>Developed downloadable payment receipts with automatic email delivery to users' registered email addresses after successful payments.</li>
+                <li>Improved the user interface and overall payment workflow to make the application more user-friendly.</li>
+              </ul>
+              <div className="flex flex-wrap gap-2">
+                {['QR Payment Integration', 'Email Automation', 'Web Development', 'UI/UX'].map(tag => (
+                  <span key={tag} className="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-md">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div 
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
+              className="bg-gray-900 border border-gray-800 p-8 rounded-xl hover:border-spidy-red/50 transition-colors cursor-pointer"
+            >
               <span className="text-sm font-semibold tracking-widest text-gray-500 mb-2 block">FORAGE</span>
               <h4 className="text-2xl font-bold text-white mb-2">Deloitte Data Analytics Virtual Experience Program</h4>
               <p className="text-gray-400 mb-6 line-clamp-3">
