@@ -134,7 +134,7 @@ const Contact = () => {
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="w-full border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent"
+                  className="w-full text-base border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent"
                   placeholder="Your name"
                 />
               </div>
@@ -146,7 +146,7 @@ const Contact = () => {
                   id="email"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="w-full border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent"
+                  className="w-full text-base border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent"
                   placeholder="you@example.com"
                 />
               </div>
@@ -158,7 +158,7 @@ const Contact = () => {
                   rows="4"
                   value={formData.message}
                   onChange={(e) => setFormData({...formData, message: e.target.value})}
-                  className="w-full border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent resize-none"
+                  className="w-full text-base border-b border-line-strong py-3 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors bg-transparent resize-none"
                   placeholder="Hello Dheeraj..."
                 ></textarea>
               </div>

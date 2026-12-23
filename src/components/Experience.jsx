@@ -113,7 +113,7 @@ const Experience = () => {
               </div>
             </div>
 
-            <ul className="space-y-3 text-muted text-sm md:text-base leading-relaxed list-disc list-inside mb-9">
+            <ul className="space-y-3 text-muted text-base leading-relaxed list-disc list-inside mb-9">
               <li>
                 Worked on the company&apos;s internal and office development projects, contributing to practical software development tasks.
               </li>

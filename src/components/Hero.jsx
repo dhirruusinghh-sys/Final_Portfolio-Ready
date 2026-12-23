@@ -15,7 +15,7 @@ const Hero = () => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden section-space pt-24 md:pt-28 px-6 md:px-10 flex items-center"
+      className="relative overflow-hidden section-space pt-[calc(env(safe-area-inset-top)+5.75rem)] md:pt-28 px-5 md:px-10 flex items-center"
     >
       {/* Subtle Architectural Grid */}
       <div
@@ -36,14 +36,14 @@ const Hero = () => {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-16">
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-6 md:gap-12 lg:gap-16">
         {/* Left Content */}
         <div className="flex-1 w-full text-center md:text-left">
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-widest text-muted bg-surface/80 backdrop-blur-sm border border-line px-3.5 py-1.5 rounded-full mb-6"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-widest text-muted bg-surface/80 backdrop-blur-sm border border-line px-3.5 py-1.5 rounded-full mb-4 md:mb-6"
           >
             <MapPin size={13} className="text-accent" />
             Bhopal, Madhya Pradesh, India
@@ -52,7 +52,7 @@ const Hero = () => {
           {/* Letter-by-letter Name Reveal */}
           <h1
             aria-label={NAME}
-            className="font-display font-bold tracking-tight leading-[1.02] text-ink mb-5 text-[clamp(3rem,7.5vw,5.75rem)]"
+            className="font-display font-bold tracking-tight leading-[1.02] text-ink mb-3 md:mb-5 text-[clamp(3rem,7.5vw,5.75rem)]"
           >
             {NAME_WORDS.map((word, wordIdx) => {
               const offset = NAME_WORDS.slice(0, wordIdx).join('').length;
@@ -85,7 +85,7 @@ const Hero = () => {
             initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reduced ? 0 : 0.55, duration: 0.5 }}
-            className="text-lg sm:text-xl md:text-2xl font-mono font-semibold text-accent mb-6"
+            className="text-lg sm:text-xl md:text-2xl font-mono font-semibold text-accent mb-4 md:mb-6"
           >
             Software Developer | Java &amp; Web Development
           </motion.h2>
@@ -94,7 +94,7 @@ const Hero = () => {
             initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reduced ? 0 : 0.68, duration: 0.5 }}
-            className="text-muted max-w-xl mx-auto md:mx-0 mb-9 text-base md:text-lg leading-relaxed"
+            className="text-muted max-w-xl mx-auto md:mx-0 mb-6 md:mb-9 text-base md:text-lg leading-relaxed"
           >
             Computer Science graduate with practical experience in software development and web application projects, including QR-based payment integration, payment receipt generation, email notifications, and responsive user interfaces.
           </motion.p>
@@ -103,7 +103,7 @@ const Hero = () => {
             initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reduced ? 0 : 0.8, duration: 0.5 }}
-            className="flex flex-col sm:flex-row justify-center md:justify-start gap-4"
+            className="flex flex-col sm:flex-row justify-center md:justify-start gap-3 sm:gap-4"
           >
             <MagneticButton strength={0.22}>
               <a
@@ -134,8 +134,8 @@ const Hero = () => {
           transition={{ delay: reduced ? 0 : 0.35, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="flex-shrink-0 flex justify-center"
         >
-          <div className="relative p-2 rounded-full border-2 border-accent/60 bg-surface/70 backdrop-blur-sm shadow-2xl">
-            <div className="w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 rounded-full overflow-hidden border border-line bg-surface-2">
+          <div className="relative p-1.5 md:p-2 rounded-full border-2 border-accent/60 bg-surface/70 backdrop-blur-sm shadow-2xl">
+            <div className="w-[200px] h-[200px] sm:w-72 sm:h-72 lg:w-96 lg:h-96 rounded-full overflow-hidden border border-line bg-surface-2">
               <img
                 src={portraitImage}
                 alt="Dheeraj Singh"

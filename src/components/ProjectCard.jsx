@@ -85,7 +85,7 @@ const ProjectCard = ({ project, onSelect }) => {
                 {project.title}
               </motion.h3>
 
-              <ul className="space-y-3 text-muted text-sm md:text-base leading-relaxed list-disc list-inside mb-7 flex-grow">
+              <ul className="space-y-3 text-muted text-base leading-relaxed list-disc list-inside mb-7 flex-grow">
                 {project.points.map((point, index) => (
                   <li key={index}>{point}</li>
                 ))}
@@ -224,13 +224,13 @@ const ProjectCard = ({ project, onSelect }) => {
       )}
 
       {project.points ? (
-        <ul className="space-y-2 text-muted text-sm leading-relaxed list-disc list-inside mb-6 flex-grow">
+        <ul className="space-y-2 text-muted text-base leading-relaxed list-disc list-inside mb-6 flex-grow">
           {project.points.map((point, index) => (
             <li key={index}>{point}</li>
           ))}
         </ul>
       ) : (
-        <p className="text-muted text-sm leading-relaxed mb-6 flex-grow">
+        <p className="text-muted text-base leading-relaxed mb-6 flex-grow">
           {project.description}
         </p>
       )}

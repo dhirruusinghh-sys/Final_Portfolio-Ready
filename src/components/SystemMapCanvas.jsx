@@ -189,10 +189,27 @@ const SystemMapCanvas = () => {
       ctx.textBaseline = 'middle';
 
       positions.forEach((node) => {
+        // Hide system map labels on mobile; show minimal node dots only
+        if (isMobile) {
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = palette.nodeBg;
+          ctx.fill();
+          ctx.strokeStyle = palette.nodeBorder;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
+          ctx.fillStyle = palette.dot;
+          ctx.fill();
+          return;
+        }
+
         const labelW = ctx.measureText(node.label).width;
-        const padX = isMobile ? 10 : 12;
+        const padX = 12;
         const pillW = labelW + padX * 2 + 12;
-        const pillH = isMobile ? 26 : 30;
+        const pillH = 30;
         const x = node.x - pillW / 2;
         const y = node.y - pillH / 2;
         const r = pillH / 2;

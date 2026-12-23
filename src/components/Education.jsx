@@ -88,7 +88,7 @@ const Education = () => {
                       {edu.year}
                     </span>
                   </div>
-                  <p className="text-muted text-sm md:text-base mb-3">{edu.institution}</p>
+                  <p className="text-muted text-base mb-3">{edu.institution}</p>
                   <p className="text-xs font-mono font-semibold text-ink bg-surface-2 inline-block px-3 py-1 rounded-md border border-line">
                     {edu.score}
                   </p>
@@ -146,7 +146,7 @@ const Education = () => {
               <h4 className="text-lg md:text-xl font-display font-bold text-ink mb-2">
                 Deloitte Data Analytics Job Simulation (Forage)
               </h4>
-              <p className="text-muted text-sm md:text-base mb-4">
+              <p className="text-muted text-base mb-4">
                 Experience in data cleaning, analysis and client reporting using Excel.
               </p>
 

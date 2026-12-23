@@ -68,8 +68,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'nav-glass py-3' : 'bg-transparent py-5'
+      className={`fixed top-0 w-full z-50 transition-all duration-300 nav-mobile-solid ${
+        isScrolled ? 'lg:nav-glass lg:py-3' : 'lg:bg-transparent lg:py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 md:px-10 flex justify-between items-center gap-4">
@@ -173,6 +173,13 @@ const Navbar = () => {
                 </a>
               );
             })}
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center px-5 py-3 text-xs font-mono font-semibold uppercase tracking-wider rounded-full bg-accent text-accent-ink hover:bg-accent-hover transition-colors"
+            >
+              Contact Me
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
