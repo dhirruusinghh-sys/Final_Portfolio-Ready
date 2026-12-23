@@ -25,6 +25,12 @@ const Contact = () => {
     setStatus({ type: '', message: '' });
 
     try {
+      const receivedOn = new Date().toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
+
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
@@ -33,10 +39,15 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: '095d4189-7d04-4b38-844a-f46a237b36a6',
-          name,
-          email,
-          message,
           botcheck: formData.botcheck,
+          subject: `🚀 Portfolio enquiry from ${name}`,
+          from_name: 'Dheeraj Portfolio',
+          replyto: email,
+          'Visitor Name': name,
+          email,
+          Message: message,
+          Source: `Portfolio contact form (${window.location.hostname})`,
+          'Received On': receivedOn,
         }),
       });
 

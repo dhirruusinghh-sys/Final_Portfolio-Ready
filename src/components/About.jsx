@@ -35,7 +35,7 @@ const About = () => {
         <div className="flex-1 flex justify-center relative">
           <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-spidy-red p-2">
             <div className="w-full h-full rounded-full overflow-hidden border border-gray-200 bg-gray-100">
-              <img src={portraitImage} alt="Dheeraj" className="w-full h-full object-cover" />
+              <img src={portraitImage} alt="Dheeraj" className="w-full h-full object-cover object-[50%_25%]" />
             </div>
             
             {/* Web Pattern decorative ring */}

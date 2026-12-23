@@ -45,7 +45,7 @@ const Hero = () => {
             <img 
               src={portraitImage} 
               alt="Dheeraj Singh" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-[50%_25%]"
             />
             {/* Overlay web pattern */}
             <div className="absolute inset-0 bg-web-pattern opacity-20 pointer-events-none mix-blend-overlay"></div>
