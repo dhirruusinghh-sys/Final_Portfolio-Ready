@@ -4,18 +4,55 @@ import { Linkedin, Github } from './Icons';
 import spidyCharacter from '../assets/spidy-character.png';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('');
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', botcheck: false });
+  const [status, setStatus] = useState({ type: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus('Please fill in all fields.');
+    if (isSubmitting) return;
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      setStatus({ type: 'error', message: 'Please fill in all fields.' });
       return;
     }
-    // Simulate frontend validation & send
-    setStatus('Message validated! (Backend integration pending)');
-    setTimeout(() => setStatus(''), 3000);
+
+    setIsSubmitting(true);
+    setStatus({ type: '', message: '' });
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '095d4189-7d04-4b38-844a-f46a237b36a6',
+          name,
+          email,
+          message,
+          botcheck: formData.botcheck,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setFormData({ name: '', email: '', message: '', botcheck: false });
+        setStatus({ type: 'success', message: 'Message sent! I will reply soon.' });
+      } else {
+        setStatus({ type: 'error', message: 'Could not send. Please email me directly.' });
+      }
+    } catch {
+      setStatus({ type: 'error', message: 'Could not send. Please email me directly.' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -71,6 +108,17 @@ const Contact = () => {
         {/* Contact Form */}
         <div className="bg-white p-8 md:p-10 rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100">
           <form onSubmit={handleSubmit} className="space-y-6">
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={formData.botcheck}
+              onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked })}
+              className="hidden"
+              style={{ display: 'none' }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div>
               <label htmlFor="name" className="block text-xs font-bold tracking-widest text-gray-500 uppercase mb-2">Your Name</label>
               <input 
@@ -107,17 +155,18 @@ const Contact = () => {
               ></textarea>
             </div>
 
-            {status && (
-              <p className={`text-sm font-semibold ${status.includes('pending') ? 'text-green-600' : 'text-spidy-red'}`}>
-                {status}
+            {status.message && (
+              <p className={`text-sm font-semibold ${status.type === 'success' ? 'text-green-600' : 'text-spidy-red'}`}>
+                {status.message}
               </p>
             )}
 
             <button 
               type="submit"
-              className="w-full bg-primary-black hover:bg-spidy-red text-white py-4 rounded-md font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors"
+              disabled={isSubmitting}
+              className="w-full bg-primary-black hover:bg-spidy-red disabled:opacity-60 disabled:cursor-not-allowed text-white py-4 rounded-md font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors"
             >
-              Send Message <Send size={18} />
+              {isSubmitting ? 'Sending...' : <>Send Message <Send size={18} /></>}
             </button>
           </form>
         </div>
