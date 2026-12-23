@@ -20,6 +20,7 @@
   --nav-bg: rgba(246, 248, 251, 0.82);
   --canvas-scrim: rgba(246, 248, 251, 0.72);
   --shadow-card: 0 12px 32px -16px rgba(15, 23, 42, 0.16);
+  --shadow-card-hover: 0 22px 44px -18px rgba(14, 116, 144, 0.24), 0 0 0 1px rgba(14, 116, 144, 0.22);
 }
 
 .dark {
@@ -38,6 +39,7 @@
   --nav-bg: rgba(7, 11, 20, 0.78);
   --canvas-scrim: rgba(7, 11, 20, 0.62);
   --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+  --shadow-card-hover: 0 26px 56px -20px rgba(0, 229, 255, 0.2), 0 0 0 1px rgba(0, 229, 255, 0.35);
 }
 
 @theme {
@@ -85,10 +87,52 @@
   }
 }
 
+@layer utilities {
+  .section-space {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    scroll-margin-top: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-space {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      scroll-margin-top: 5.5rem;
+    }
+  }
+}
+
 .card-surface {
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-surface:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .card-surface:not([data-no-lift="true"]):hover {
+    transform: translateY(-6px);
+  }
+
+  .card-surface[data-no-lift="true"][data-modal="true"]:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-surface:not([data-no-lift="true"]):hover {
+    transform: none;
+  }
 }
 
 .glow-card {

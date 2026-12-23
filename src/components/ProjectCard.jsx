@@ -61,6 +61,7 @@ const ProjectCard = ({ project, onSelect }) => {
             }
           }}
           className="group card-surface rounded-2xl overflow-hidden cursor-pointer border-line hover:border-accent/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          data-no-lift="true"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Content */}

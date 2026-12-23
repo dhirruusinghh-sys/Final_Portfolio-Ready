@@ -43,6 +43,8 @@ const CertificateModal = ({ certificate, onClose }) => {
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto card-surface rounded-2xl border border-line-strong shadow-2xl"
+            data-no-lift="true"
+            data-modal="true"
           >
             <div className="flex items-start justify-between gap-4 p-4 sm:p-5 border-b border-line">
               <div className="min-w-0">

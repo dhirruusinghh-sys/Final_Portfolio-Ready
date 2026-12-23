@@ -7,14 +7,14 @@ const About = () => {
   const reduced = usePrefersReducedMotion();
 
   return (
-    <section id="about" className="py-24 md:py-32 px-6 md:px-10 border-t border-line">
+    <section id="about" className="section-space px-6 md:px-10 border-t border-line">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-14"
+          viewport={{ once: true, amount: 'some' }}
+          className="mb-8 md:mb-10"
         >
           <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">
             04 / Profile
@@ -28,7 +28,7 @@ const About = () => {
           initial={reduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           className="card-surface rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-10 lg:gap-16 items-center"
         >
           {/* Left Content */}

@@ -67,9 +67,9 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 md:px-10 border-t border-line">
+    <section id="contact" className="section-space px-6 md:px-10 border-t border-line">
       <div className="max-w-7xl mx-auto relative">
-        <div className="mb-14">
+        <div className="mb-8 md:mb-10">
           <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">06 / Get In Touch</p>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-ink">Contact</h2>
         </div>

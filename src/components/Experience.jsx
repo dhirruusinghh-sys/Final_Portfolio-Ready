@@ -41,15 +41,15 @@ const Experience = () => {
     <section
       id="experience"
       ref={sectionRef}
-      className="py-24 md:py-32 px-6 md:px-10 border-t border-line bg-surface-2/45"
+      className="section-space px-6 md:px-10 border-t border-line bg-surface-2/45"
     >
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-14"
+          viewport={{ once: true, amount: 'some' }}
+          className="mb-8 md:mb-10"
         >
           <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">
             01 / Work History
@@ -84,7 +84,7 @@ const Experience = () => {
                 initial={reduced ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, amount: 'some' }}
                 className="card-surface rounded-2xl p-7 md:p-10"
               >
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-7">
@@ -208,7 +208,7 @@ const Experience = () => {
                 initial={reduced ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, amount: 'some' }}
                 className="card-surface rounded-2xl p-7 md:p-10"
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">

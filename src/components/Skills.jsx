@@ -16,14 +16,14 @@ const Skills = () => {
       : skillGroups.filter((g) => g.category === activeCategory);
 
   return (
-    <section id="skills" className="py-24 md:py-32 px-6 md:px-10 border-t border-line bg-surface-2/45">
+    <section id="skills" className="section-space px-6 md:px-10 border-t border-line bg-surface-2/45">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-10"
+          viewport={{ once: true, amount: 'some' }}
+          className="mb-7 md:mb-8"
         >
           <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">
             03 / Capabilities

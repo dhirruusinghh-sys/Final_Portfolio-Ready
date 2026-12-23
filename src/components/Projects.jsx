@@ -27,14 +27,14 @@ const Projects = () => {
   }, [selected]);
 
   return (
-    <section id="projects" className="py-24 md:py-32 px-6 md:px-10 border-t border-line">
+    <section id="projects" className="section-space px-6 md:px-10 border-t border-line">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4"
+          viewport={{ once: true, amount: 'some' }}
+          className="mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4"
         >
           <div>
             <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">
@@ -78,6 +78,8 @@ const Projects = () => {
               layoutId={`project-card-${selected.id}`}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               className="relative z-10 w-full max-w-3xl max-h-[88vh] overflow-y-auto card-surface rounded-2xl border border-line-strong shadow-2xl"
+              data-no-lift="true"
+              data-modal="true"
             >
               <button
                 type="button"

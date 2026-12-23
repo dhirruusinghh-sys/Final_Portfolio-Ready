@@ -37,15 +37,15 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="py-24 md:py-32 px-6 md:px-10 border-t border-line bg-surface-2/45"
+      className="section-space px-6 md:px-10 border-t border-line bg-surface-2/45"
     >
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-14"
+          viewport={{ once: true, amount: 'some' }}
+          className="mb-8 md:mb-10"
         >
           <p className="text-xs font-mono font-semibold tracking-widest text-accent uppercase mb-3">
             05 / Academic Background
@@ -56,7 +56,7 @@ const Education = () => {
         </motion.div>
 
         {/* Education Timeline */}
-        <div className="mb-16">
+        <div className="mb-10">
           <h3 className="text-base font-mono font-semibold uppercase tracking-wider text-ink flex items-center gap-2 mb-7">
             <GraduationCap size={18} className="text-accent" />
             Education
@@ -69,7 +69,7 @@ const Education = () => {
                 initial={reduced ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: reduced ? 0 : index * 0.08 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 className="ml-7 relative"
               >
                 <span
@@ -103,7 +103,7 @@ const Education = () => {
           initial={reduced ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, amount: 'some' }}
         >
           <h3 className="text-base font-mono font-semibold uppercase tracking-wider text-ink flex items-center gap-2 mb-6">
             <Award size={18} className="text-accent" />
