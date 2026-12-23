@@ -15,7 +15,7 @@ const Hero = () => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden section-space pt-[calc(env(safe-area-inset-top)+5.75rem)] md:pt-28 px-5 md:px-10 flex items-center"
+      className="relative overflow-hidden section-space pt-[calc(env(safe-area-inset-top)+6rem)] md:pt-28 px-5 md:px-10 flex items-center"
     >
       {/* Subtle Architectural Grid */}
       <div

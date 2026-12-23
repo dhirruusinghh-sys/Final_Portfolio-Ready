@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { twMerge } from 'tailwind-merge';
 import { usePointerFine, usePrefersReducedMotion } from '../hooks/usePointerFine';
 
 const MagneticButton = ({ children, className = '', strength = 0.24 }) => {
@@ -31,7 +32,7 @@ const MagneticButton = ({ children, className = '', strength = 0.24 }) => {
       style={enabled ? { x, y } : undefined}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`inline-flex ${className}`}
+      className={twMerge('inline-flex', className)}
     >
       {children}
     </motion.div>

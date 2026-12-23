@@ -128,14 +128,16 @@ const Navbar = () => {
             </AnimatePresence>
           </button>
 
-          <MagneticButton className="hidden lg:inline-flex" strength={0.2}>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider rounded-full bg-accent text-accent-ink hover:bg-accent-hover transition-colors"
-            >
-              Contact Me
-            </a>
-          </MagneticButton>
+          <div className="hidden lg:inline-flex">
+            <MagneticButton strength={0.2}>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider rounded-full bg-accent text-accent-ink hover:bg-accent-hover transition-colors"
+              >
+                Contact Me
+              </a>
+            </MagneticButton>
+          </div>
 
           <button
             type="button"
@@ -175,8 +177,14 @@ const Navbar = () => {
             })}
             <a
               href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center px-5 py-3 text-xs font-mono font-semibold uppercase tracking-wider rounded-full bg-accent text-accent-ink hover:bg-accent-hover transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                requestAnimationFrame(() => {
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                });
+              }}
+              className="mt-2 w-full inline-flex items-center justify-center px-5 py-3 text-xs font-mono font-semibold uppercase tracking-wider rounded-full bg-accent text-accent-ink hover:bg-accent-hover transition-colors"
             >
               Contact Me
             </a>
